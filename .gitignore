@@ -1,0 +1,46 @@
+# --- Gradle (root + examples/local-test-app, etc.) ---
+.gradle/
+build/
+**/build/
+
+# --- Java bytecode (jars under build/ are already excluded via build/) ---
+*.class
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+out/
+*.swp
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Android / local machine (if ever added) ---
+local.properties
+
+# --- Secrets (never commit real keys) ---
+.env
+.env.*
+!.env.example
+
+# --- Logs & temp ---
+*.log
+*.tmp
+*.bak
+
+# --- Local tooling (not part of the SDK) ---
+.code-review-graph/
