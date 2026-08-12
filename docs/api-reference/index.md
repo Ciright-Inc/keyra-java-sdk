@@ -5,7 +5,7 @@ JVM library for KEYRA verification infrastructure. Use **only on your server** â
 ## Installation
 
 ```kotlin
-implementation("ie.keyra:keyra-java-sdk:0.1.0")
+implementation("ie.keyra:keyra-java-sdk:1.0.0")
 ```
 
 ```java

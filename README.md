@@ -148,8 +148,18 @@ repositories {
 }
 
 dependencies {
-    implementation("ie.keyra:keyra-java-sdk:0.1.0")
+    implementation("ie.keyra:keyra-java-sdk:1.0.0")
 }
+```
+
+### Maven
+
+```xml
+<dependency>
+  <groupId>ie.keyra</groupId>
+  <artifactId>keyra-java-sdk</artifactId>
+  <version>1.0.0</version>
+</dependency>
 ```
 
 ### Local / composite build
@@ -162,6 +172,8 @@ dependencies {
 ```
 
 Requires **Java 11+**.
+
+To publish this library to Maven Central, see [PUBLISHING.md](./PUBLISHING.md).
 
 ---
 

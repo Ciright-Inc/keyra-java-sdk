@@ -11,7 +11,7 @@ implementation 'org.simsecure:sdk:0.1.0'
 Replace with:
 
 ```kotlin
-implementation("ie.keyra:keyra-java-sdk:0.1.0")
+implementation("ie.keyra:keyra-java-sdk:1.0.0")
 ```
 
 ## Authentication change

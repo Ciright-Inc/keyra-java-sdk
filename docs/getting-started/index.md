@@ -30,9 +30,20 @@ I want KEYRA to run the verification UI (popup/redirect)
 ### Gradle (Maven Central)
 
 ```kotlin
+repositories { mavenCentral() }
 dependencies {
-    implementation("ie.keyra:keyra-java-sdk:0.1.0")
+    implementation("ie.keyra:keyra-java-sdk:1.0.0")
 }
+```
+
+### Maven
+
+```xml
+<dependency>
+  <groupId>ie.keyra</groupId>
+  <artifactId>keyra-java-sdk</artifactId>
+  <version>1.0.0</version>
+</dependency>
 ```
 
 ### Composite / local build

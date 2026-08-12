@@ -58,6 +58,8 @@ tasks.jar {
 publishing {
     publications {
         create<MavenPublication>("maven") {
+            groupId = project.group.toString()
+            artifactId = rootProject.name
             from(components["java"])
             pom {
                 name.set("Keyra Java SDK")
@@ -104,4 +106,45 @@ signing {
         useInMemoryPgpKeys(signingKey, signingPassword)
         sign(publishing.publications["maven"])
     }
+}
+
+// Gradle maven-publish only PUTs files; Central Portal needs a follow-up POST to show deployments.
+// https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/
+tasks.register("finalizeSonatypeDeployment") {
+    onlyIf { !version.toString().endsWith("SNAPSHOT") }
+    doLast {
+        val username =
+            findProperty("sonatypeUsername") as String?
+                ?: System.getenv("SONATYPE_USERNAME")
+                ?: error("Sonatype credentials required (sonatypeUsername / SONATYPE_USERNAME)")
+        val password =
+            findProperty("sonatypePassword") as String?
+                ?: System.getenv("SONATYPE_PASSWORD")
+                ?: error("Sonatype credentials required (sonatypePassword / SONATYPE_PASSWORD)")
+        val namespace = project.group.toString()
+        val token =
+            java.util.Base64.getEncoder().encodeToString("$username:$password".toByteArray(Charsets.UTF_8))
+        val url =
+            java.net.URI(
+                    "https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/$namespace")
+                .toURL()
+        val conn = url.openConnection() as java.net.HttpURLConnection
+        conn.requestMethod = "POST"
+        conn.setRequestProperty("Authorization", "Bearer $token")
+        conn.setRequestProperty("Accept", "application/json")
+        conn.connectTimeout = 60_000
+        conn.readTimeout = 120_000
+        val code = conn.responseCode
+        if (code !in 200..299) {
+            val body =
+                (conn.errorStream ?: conn.inputStream)?.bufferedReader()?.readText().orEmpty()
+            error("finalizeSonatypeDeployment failed: HTTP $code — $body")
+        }
+        logger.lifecycle(
+            "Sonatype deployment finalized for namespace $namespace — open https://central.sonatype.com/publishing/deployments")
+    }
+}
+
+tasks.named("publishMavenPublicationToSonatypeRepository") {
+    finalizedBy("finalizeSonatypeDeployment")
 }

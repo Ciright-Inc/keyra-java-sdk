@@ -30,7 +30,7 @@ Java **11+** (records-friendly runtimes; SDK targets modern LTS).
 
 ### 7. How do I add the dependency in Spring Boot?
 
-`implementation("ie.keyra:keyra-java-sdk:0.1.0")` in Gradle, or composite `includeBuild` during local development.
+`implementation("ie.keyra:keyra-java-sdk:1.0.0")` in Gradle, or composite `includeBuild` during local development.
 
 ### 8. Why does OAuth need both publishable and secret credentials?
 
