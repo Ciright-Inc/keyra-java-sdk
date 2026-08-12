@@ -4,6 +4,10 @@ plugins {
     signing
 }
 
+import java.net.HttpURLConnection
+import java.net.URI
+import java.util.Base64
+
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(11))
@@ -122,13 +126,11 @@ tasks.register("finalizeSonatypeDeployment") {
                 ?: System.getenv("SONATYPE_PASSWORD")
                 ?: error("Sonatype credentials required (sonatypePassword / SONATYPE_PASSWORD)")
         val namespace = project.group.toString()
-        val token =
-            java.util.Base64.getEncoder().encodeToString("$username:$password".toByteArray(Charsets.UTF_8))
+        val token = Base64.getEncoder().encodeToString("$username:$password".toByteArray(Charsets.UTF_8))
         val url =
-            java.net.URI(
-                    "https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/$namespace")
+            URI("https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/$namespace")
                 .toURL()
-        val conn = url.openConnection() as java.net.HttpURLConnection
+        val conn = url.openConnection() as HttpURLConnection
         conn.requestMethod = "POST"
         conn.setRequestProperty("Authorization", "Bearer $token")
         conn.setRequestProperty("Accept", "application/json")
